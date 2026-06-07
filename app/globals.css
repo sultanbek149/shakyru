@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-manrope);
+
+  /* Brand palette — warm ivory + deep emerald + gold */
+  --color-cream: #fbf6ec;
+  --color-sand: #f1e7d4;
+  --color-ink: #241e18;
+  --color-muted: #7a705f;
+  --color-emerald: #0e3b33;
+  --color-emerald-700: #14524644;
+  --color-emerald-deep: #0a2a24;
+  --color-gold: #bf9b49;
+  --color-gold-light: #e4ce93;
+  --color-rose: #c77b7b;
+
+  --shadow-soft: 0 18px 50px -24px rgba(20, 40, 35, 0.45);
+  --shadow-card: 0 26px 60px -30px rgba(20, 40, 35, 0.55);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.6s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbf6ec;
+  --foreground: #241e18;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #bf9b49;
+  color: #fff;
+}
+
+/* Thin gold scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f1e7d4; }
+::-webkit-scrollbar-thumb { background: #cdb56e; border-radius: 999px; }
+
+@layer utilities {
+  .font-display { font-family: var(--font-display), Georgia, serif; }
+
+  .text-gradient-gold {
+    background: linear-gradient(100deg, #bf9b49, #e4ce93 45%, #bf9b49);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Subtle Kazakh ою-өрнек style dotted texture */
+  .bg-ornament {
+    background-image: radial-gradient(rgba(191, 155, 73, 0.16) 1px, transparent 1.4px);
+    background-size: 22px 22px;
+  }
+
+  .glass {
+    background: rgba(251, 246, 236, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .shimmer {
+    background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  .hairline {
+    border-image: linear-gradient(90deg, transparent, #bf9b49, transparent) 1;
+  }
 }
